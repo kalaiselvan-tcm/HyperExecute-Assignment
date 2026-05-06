@@ -3,10 +3,10 @@ package com.lambdatest;
 import java.lang.reflect.Method;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.HashMap;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.MutableCapabilities;
-import org.openqa.selenium.safari.SafariOptions;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.Assert;
 import org.testng.ITestContext;
@@ -21,27 +21,28 @@ public class TestNGTodo1 {
 
     @BeforeMethod
     public void setup(Method m, ITestContext ctx) throws MalformedURLException {
-        String username = System.getenv("LT_USERNAME") == null ? "Your LT Username" : System.getenv("LT_USERNAME");
-        String authkey = System.getenv("LT_ACCESS_KEY") == null ? "Your LT AccessKey" : System.getenv("LT_ACCESS_KEY");
+        String username = System.getenv("LT_USERNAME") == null ? "Your TestMu AI Username" : System.getenv("LT_USERNAME");
+        String authkey = System.getenv("LT_ACCESS_KEY") == null ? "Your TestMu AI Access Key" : System.getenv("LT_ACCESS_KEY");
 
         String hub = "@hub.lambdatest.com/wd/hub";
 
-        // ✅ Use LambdaTest W3C-compliant structure (LT:Options)
-        MutableCapabilities ltOptions = new MutableCapabilities();
-        ltOptions.setCapability("build", "TestNG With Java");
-        ltOptions.setCapability("name", m.getName() + " - " + this.getClass().getName());
-        ltOptions.setCapability("platformName", "macOS Sonoma"); // modern macOS
-        ltOptions.setCapability("plugin", "git-testng");
-        ltOptions.setCapability("tags", new String[] { "Feature", "Falcon", "Severe" });
+        ChromeOptions browserOptions = new ChromeOptions();
+        browserOptions.setPlatformName("Linux");
+        browserOptions.setBrowserVersion("dev");
 
-        /*
-        Enable Smart UI Project (optional)
-        ltOptions.setCapability("smartUI.project", "<Project Name>");
-        */
-
-        // ✅ Safari browser setup (works with Selenium 4.x)
-        SafariOptions browserOptions = new SafariOptions();
-        browserOptions.setCapability("browserVersion", "latest");
+        HashMap<String, Object> ltOptions = new HashMap<String, Object>();
+        ltOptions.put("username", username);
+        ltOptions.put("accessKey", authkey);
+        ltOptions.put("visual", true);
+        ltOptions.put("video", true);
+        ltOptions.put("headless", false);
+        ltOptions.put("build", "hyperexecute-assignment2");
+        ltOptions.put("project", "hyperexecute-assignment-final");
+        ltOptions.put("name", "hyperexecute-linux");
+        // ltOptions.put("tunnel", true);
+        ltOptions.put("console", "error");
+        ltOptions.put("w3c", true);
+        ltOptions.put("plugin", "java-testNG");
         browserOptions.setCapability("LT:Options", ltOptions);
 
         driver = new RemoteWebDriver(new URL("https://" + username + ":" + authkey + hub), browserOptions);
